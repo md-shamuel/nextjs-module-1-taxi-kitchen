@@ -1,15 +1,17 @@
 import FoodCard from "../components/cards/FoodCard";
+import FoodSearch from "../components/FoodSearch";
 
-const getFoodData = async () => {
+const getFoodData = async (search) => {
   const res = await fetch(
-    "https://taxi-kitchen-api.vercel.app/api/v1/foods/random"
+    `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search ?? ""}`
   );
   const data = await res.json();
   return data.foods;
 };
 
-const FoodPages = async () => {
-  const foods = await getFoodData();
+const FoodPages = async ({ searchParams }) => {
+  const { search } = await searchParams;
+  const foods = await getFoodData(search);
 
   return (
     <section className="mx-auto w-full max-w-6xl flex-1 px-4 py-16 sm:px-6">
@@ -22,11 +24,26 @@ const FoodPages = async () => {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {foods.map((food) => (
-          <FoodCard key={food.id} food={food} />
-        ))}
+      <div className="mx-auto mt-8 max-w-md">
+        <FoodSearch defaultValue={search} />
       </div>
+
+      {foods.length === 0 ? (
+        <div className="mt-16 flex flex-col items-center gap-2 text-center">
+          <p className="text-lg font-semibold text-slate-100">
+            No items found
+          </p>
+          <p className="text-sm text-slate-400">
+            Try a different search term.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {foods.map((food) => (
+            <FoodCard key={food.id} food={food} />
+          ))}
+        </div>
+      )}
     </section>
   );
 };
