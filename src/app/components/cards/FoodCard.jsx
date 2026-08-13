@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CartBtn from "../btn/CartBtn";
 
 const FoodCard = ({ food }) => {
   return (
@@ -28,9 +29,7 @@ const FoodCard = ({ food }) => {
           >
             View Details
           </Link>
-          <button className="flex-1 cursor-pointer rounded-full bg-teal-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-400">
-            Add to Cart
-          </button>
+          <CartBtn food={food} />
         </div>
       </div>
     </div>

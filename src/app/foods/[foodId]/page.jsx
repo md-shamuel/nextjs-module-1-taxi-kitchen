@@ -11,7 +11,25 @@ const getFood = async (foodId) => {
 const SingleFood = async ({ params }) => {
   const { foodId } = await params;
   const food = await getFood(foodId);
-
+  if (!food || !food.title) {
+    return (
+      <section className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          Food not found
+        </h1>
+        <p className="mt-2 text-sm text-slate-400">
+          We couldn&apos;t find the dish you&apos;re looking for.
+        </p>
+        <Link
+          href="/foods"
+          className="mt-6 rounded-full bg-teal-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-400"
+        >
+          ← Back to menu
+        </Link>
+      </section>
+    );
+  }
+  
   return (
     <section className="mx-auto w-full max-w-4xl flex-1 px-4 py-16 sm:px-6">
       <Link
