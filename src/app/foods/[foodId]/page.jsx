@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+export function generateStaticParams() {
+  return [{ foodId: '52959' }, { foodId: '52854' }, { foodId: '52855' }]
+}
+
 const getFood = async (foodId) => {
   const res = await fetch(
     `https://taxi-kitchen-api.vercel.app/api/v1/foods/${foodId}`
@@ -7,6 +11,22 @@ const getFood = async (foodId) => {
   const data = await res.json();
   return data.details;
 };
+
+export async function generateMetadata({ params }) {
+  const { foodId } = await params;
+  const food = await getFood(foodId);
+
+  if (!food || !food.title) {
+    return { title: "Food not found" };
+  }
+
+  return {
+    title: food.title,
+    description: food.category
+      ? `${food.title} · ${food.category}`
+      : food.title,
+  };
+}
 
 const SingleFood = async ({ params }) => {
   const { foodId } = await params;

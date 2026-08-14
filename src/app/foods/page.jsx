@@ -4,9 +4,19 @@ import style from '@/app/foods/foods.module.css'
 const getFoodData = async (search) => {
   const res = await fetch(
     `https://taxi-kitchen-api.vercel.app/api/v1/foods/random?search=${search ?? ""}`
+    ,{next:{revalidate:10}}
   );
   const data = await res.json();
   return data.foods;
+};
+
+export const metadata = {
+  title: "All foods ",
+  // title:{
+  //   default:"my jj fooddfsd",
+  //   template:"%s | taxi foods kitchen"
+  // },
+  description: "All foods lists",
 };
 
 const FoodPages = async ({ searchParams }) => {

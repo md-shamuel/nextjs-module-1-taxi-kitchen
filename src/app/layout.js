@@ -14,8 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Taxi Kitchen",
-  description: "Fast, fresh food on the move.",
+  // title: "All foods ",
+  title:{
+    default:"taxi kitchen",
+    template:"%s | taxi kitchen"
+  },
+  description: "All foods lists",
 };
 
 export default function RootLayout({ children }) {

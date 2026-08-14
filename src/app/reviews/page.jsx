@@ -5,6 +5,13 @@ const getReviewData = async () => {
   const data = await res.json();
   return data.reviews || [];
 };
+export const metadata = {
+  // title: "All foods ",
+  title:{
+  absolute:"Clients reviews"
+  },
+  description: "All reviews of clients",
+};
 
 const ReviewPage = async () => {
   const reviews = await getReviewData();
