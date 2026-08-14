@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "../context/CartContext";
 
@@ -20,6 +21,7 @@ const CartView = () => {
           Browse the menu and add something tasty.
         </p>
         <Link
+        prefetch={false}
           href="/foods"
           className="mt-6 rounded-full bg-teal-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-400"
         >
@@ -41,11 +43,15 @@ const CartView = () => {
             key={item.id}
             className="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-4"
           >
-            <img
-              src={item.foodImg}
-              alt={item.title}
-              className="h-16 w-16 rounded-xl object-cover"
-            />
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
+              <Image
+                src={item.foodImg}
+                alt={item.title}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            </div>
             <div className="flex-1">
               <p className="font-semibold text-slate-100">{item.title}</p>
               <p className="text-sm text-slate-400">

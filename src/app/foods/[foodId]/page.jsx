@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function generateStaticParams() {
@@ -60,11 +61,14 @@ const SingleFood = async ({ params }) => {
       </Link>
 
       <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-          <img
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+          <Image
             src={food.foodImg}
             alt={food.title}
-            className="h-full w-full object-cover"
+            fill
+            sizes="(min-width: 640px) 50vw, 100vw"
+            priority
+            className="object-cover"
           />
         </div>
 
@@ -89,6 +93,7 @@ const SingleFood = async ({ params }) => {
               Add to Cart
             </button>
             <Link
+            prefetch={false}
               href="/foods"
               className="cursor-pointer rounded-full border border-slate-700 px-6 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-teal-500/40 hover:text-teal-300"
             >

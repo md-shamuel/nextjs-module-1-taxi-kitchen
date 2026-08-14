@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import CartBtn from "../btn/CartBtn";
 
@@ -5,10 +6,12 @@ const FoodCard = ({ food }) => {
   return (
     <div className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-sm transition-all hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-lg hover:shadow-teal-500/10">
       <div className="relative h-44 w-full overflow-hidden bg-slate-800">
-        <img
+        <Image
           src={food.foodImg}
           alt={food.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 100vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <span className="absolute left-3 top-3 rounded-full bg-slate-950/70 px-3 py-1 text-xs font-medium uppercase tracking-wide text-teal-300 backdrop-blur-sm">
           {food.category}

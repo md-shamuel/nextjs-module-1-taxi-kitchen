@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 
 const ReviewCard = ({ data }) => {
@@ -6,9 +7,11 @@ const ReviewCard = ({ data }) => {
   return (
     <div className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-6">
       <div className="flex items-center gap-3">
-        <img
+        <Image
           src={photo}
           alt={user}
+          width={48}
+          height={48}
           className="h-12 w-12 rounded-full object-cover"
         />
         <div>

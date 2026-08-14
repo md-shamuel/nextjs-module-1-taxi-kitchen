@@ -1,4 +1,10 @@
+import { Black_Ops_One } from "next/font/google";
 import ReviewCard from "../components/cards/ReviewCard";
+
+const blackOpsOne = Black_Ops_One({
+  weight: "400",
+  subsets: ["latin"],
+});
 
 const getReviewData = async () => {
   const res = await fetch("https://taxi-kitchen-api.vercel.app/api/v1/reviews");
@@ -17,7 +23,9 @@ const ReviewPage = async () => {
   const reviews = await getReviewData();
 
   return (
-    <section className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-4 py-16 text-center sm:px-6">
+    <section
+      className={`${blackOpsOne.className} mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-4 py-16 text-center sm:px-6`}
+    >
       <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
         Customer Reviews
       </h1>
